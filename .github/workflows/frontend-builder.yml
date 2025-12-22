@@ -1,0 +1,38 @@
+name: Build frontend builder image
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - "frontend/**"
+      - "frontend-builder.Dockerfile"
+  workflow_dispatch: {}
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build & push builder image
+        run: |
+          IMAGE="ghcr.io/${{ github.repository }}/frontend-builder"
+          TAG="${IMAGE}:${{ github.sha }}"
+          LATEST="${IMAGE}:latest"
+
+          docker build -f frontend-builder.Dockerfile -t "$TAG" -t "$LATEST" .
+          docker push "$TAG"
+          docker push "$LATEST"
+
