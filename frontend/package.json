@@ -15,7 +15,7 @@
     "@types/jest": "^27.5.2",
     "@types/node": "^16.18.104",
     "@types/styled-components": "^5.1.34",
-    "axios": "^1.7.2",
+    "axios": "^1.13.2",
     "http": "^0.0.1-security",
     "postcss-flexbugs-fixes": "^5.0.2",
     "react": "^18.3.1",
